@@ -1,0 +1,1861 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thiệp mời kỷ yếu</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@700&family=Be+Vietnam+Pro:wght@300;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --hong: #f27aa2;
+        --dam: #b9315f;
+        --phan: #ffe3ec;
+        --sua: #fff8fa;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font:
+          300 16px/1.7 "Be Vietnam Pro",
+          sans-serif;
+        color: #5b2a3c;
+        background: radial-gradient(
+          circle at 50% 0,
+          #fff,
+          var(--phan) 70%,
+          #ffd1e0
+        );
+        min-height: 100vh;
+        text-align: center;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      .script {
+        font-family: "Dancing Script", cursive;
+        color: var(--dam);
+        line-height: 1.25;
+      }
+      h1 {
+        font-size: clamp(46px, 13vw, 96px);
+      }
+      h2 {
+        font-size: 40px;
+        margin-bottom: 24px;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 5;
+      }
+      #mo {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 36px;
+      }
+      #thu {
+        position: relative;
+        width: min(320px, 84vw);
+        aspect-ratio: 3/2;
+        border: 0;
+        background: var(--hong);
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 24px 50px #b9315f44;
+        animation: tho 3s ease-in-out infinite;
+        perspective: 800px;
+      }
+      #thu i {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+      .nap {
+        background: #f8a0bd;
+        clip-path: polygon(0 0, 100% 0, 50% 58%);
+        transform-origin: top;
+        transition: transform 0.7s;
+        z-index: 2;
+      }
+      .tui {
+        background: #ffb8ce;
+        clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+        z-index: 1;
+        border-radius: 12px;
+      }
+      #thu b {
+        position: absolute;
+        left: 50%;
+        top: 56%;
+        translate: -50% -50%;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--dam);
+        color: #fff;
+        font-size: 30px;
+        line-height: 64px;
+        z-index: 3;
+        border: 4px double #ffd1e0;
+      }
+      #thu.mo .nap {
+        transform: rotateX(180deg);
+      }
+      #thu.mo b {
+        opacity: 0;
+      }
+      @keyframes tho {
+        50% {
+          translate: 0 -12px;
+          rotate: -2deg;
+        }
+      }
+      main {
+        display: none;
+        max-width: 860px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      body.xong #mo {
+        display: none;
+      }
+      body.xong main {
+        display: block;
+        animation: no 1s cubic-bezier(0.2, 1.4, 0.4, 1);
+      }
+      @keyframes no {
+        from {
+          opacity: 0;
+          scale: 0.6;
+        }
+      }
+      section {
+        padding: 64px 0;
+      }
+      .vom {
+        width: min(340px, 82vw);
+        aspect-ratio: 3/4;
+        margin: 28px auto;
+        border-radius: 999px 999px 16px 16px;
+        border: 10px solid #fff;
+        outline: 2px solid var(--hong);
+        outline-offset: 8px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px #b9315f33;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        background: linear-gradient(160deg, #ffd1e0, #f8a0bd);
+      }
+      .to {
+        background: #fff;
+        border-radius: 28px;
+        padding: 36px 20px;
+        box-shadow: 0 16px 48px #b9315f22;
+        border: 2px dashed var(--hong);
+        outline: 10px solid #fff;
+      }
+      #dem {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      #dem div {
+        min-width: 66px;
+        padding: 10px 4px;
+        background: var(--phan);
+        border-radius: 40px 40px 14px 14px;
+        font-size: 13px;
+      }
+      #dem strong {
+        display: block;
+        font-size: 26px;
+        color: var(--dam);
+        font-weight: 500;
+      }
+      .nut {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 28px;
+        border: 0;
+        border-radius: 99px;
+        background: var(--dam);
+        color: #fff;
+        font:
+          500 15px "Be Vietnam Pro",
+          sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      #anh {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      #anh figure {
+        width: min(240px, 44vw);
+        background: #fff;
+        padding: 10px 10px 4px;
+        box-shadow: 0 10px 28px #b9315f33;
+        rotate: -4deg;
+        cursor: zoom-in;
+        transition:
+          rotate 0.3s,
+          scale 0.3s;
+      }
+      #anh figure:nth-child(even) {
+        rotate: 3deg;
+        margin-top: 28px;
+      }
+      #anh figure:hover {
+        rotate: 0deg;
+        scale: 1.07;
+      }
+      #anh div {
+        aspect-ratio: 4/5;
+      }
+      #anh figcaption {
+        font:
+          600 20px "Dancing Script",
+          cursive;
+      }
+      dialog {
+        margin: auto;
+        border: 8px solid #fff;
+        border-radius: 12px;
+        max-width: 92vw;
+      }
+      dialog img {
+        max-height: 85vh;
+        width: auto;
+        max-width: 100%;
+      }
+      dialog::backdrop {
+        background: #5b2a3cdd;
+      }
+      #qr {
+        display: inline-block;
+        background: #fff;
+        padding: 16px;
+        border-radius: 18px;
+        margin-bottom: 8px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--dam);
+        outline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      main > section {
+        display: none;
+      }
+      main > section.hien {
+        display: block;
+        animation: hien 1.2s ease both;
+      }
+      @keyframes hien {
+        from {
+          opacity: 0;
+          translate: 0 50px;
+          filter: blur(12px);
+        }
+      }
+      .hien h1 span {
+        display: inline-block;
+        animation: chu 1s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+        animation-delay: calc(var(--i) * 0.35s + 0.4s);
+      }
+      @keyframes chu {
+        from {
+          opacity: 0;
+          scale: 2.4;
+          rotate: 12deg;
+        }
+      }
+      .hien .vom {
+        animation: vom 1.8s 0.8s ease both;
+      }
+      @keyframes vom {
+        from {
+          clip-path: circle(0 at 50% 60%);
+        }
+        to {
+          clip-path: circle(120% at 50% 60%);
+        }
+      }
+      .hien #anh figure {
+        animation: bay 1s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+        animation-delay: calc(var(--i) * 0.3s);
+      }
+      @keyframes bay {
+        from {
+          opacity: 0;
+          translate: -70vw 60px;
+          rotate: -60deg;
+        }
+      }
+      #tiep {
+        margin-bottom: 60px;
+        animation: nhip 1.6s ease-in-out infinite;
+      }
+      @keyframes nhip {
+        50% {
+          scale: 1.08;
+        }
+      }
+      #qr,
+      #tai {
+        display: none;
+      }
+      #thu .rut {
+        position: absolute;
+        left: 24%;
+        top: 2%;
+        width: 52%;
+        height: auto;
+        aspect-ratio: 4/5;
+        border: 6px solid #fff;
+        z-index: 1;
+        opacity: 0;
+      }
+      #thu.mo .rut {
+        opacity: 1;
+        transition: opacity 0.2s 0.6s;
+      }
+      #thu .tui {
+        z-index: 2;
+      }
+      #thu.mo {
+        animation: none;
+      }
+      #thu.mo .nap {
+        z-index: 0;
+      }
+      #thu:disabled {
+        opacity: 1;
+      }
+      .bay {
+        position: fixed;
+        z-index: 20;
+        object-fit: contain;
+        object-position: bottom;
+      }
+      body.xong main,
+      main > section:first-child.hien,
+      main > section:first-child .vom {
+        animation: none;
+      }
+      .co {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        height: 34px;
+        overflow: hidden;
+      }
+      .co i {
+        flex: 0 0 28px;
+        background: var(--hong);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        animation: dua 2.4s ease-in-out infinite alternate;
+      }
+      .co i:nth-child(even) {
+        background: #fff;
+        animation-delay: -1.2s;
+      }
+      @keyframes dua {
+        to {
+          transform: skewX(12deg);
+        }
+      }
+      .ruy {
+        overflow: hidden;
+        white-space: nowrap;
+        background: var(--dam);
+        color: #fff;
+        rotate: -2deg;
+        margin: 0 -20px 40px;
+        padding: 8px 0;
+        font:
+          600 22px "Dancing Script",
+          cursive;
+      }
+      .ruy span {
+        display: inline-block;
+        animation: chay 18s linear infinite;
+      }
+      @keyframes chay {
+        to {
+          translate: -50% 0;
+        }
+      }
+      .ve {
+        display: flex;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 16px 40px #b9315f33;
+        text-align: left;
+        max-width: 520px;
+        margin: auto;
+        overflow: hidden;
+      }
+      .ve > div {
+        flex: 1;
+        padding: 18px 22px;
+      }
+      .ve > b {
+        writing-mode: vertical-rl;
+        padding: 14px 12px;
+        border-left: 3px dashed var(--hong);
+        background: var(--phan);
+        color: var(--dam);
+        text-align: center;
+      }
+      #lich {
+        list-style: none;
+        max-width: 420px;
+        margin: auto;
+        text-align: left;
+        border-left: 3px dotted var(--hong);
+      }
+      #lich li {
+        position: relative;
+        padding: 8px 0 8px 26px;
+      }
+      #lich li:before {
+        content: "♥";
+        position: absolute;
+        left: -10px;
+        color: var(--dam);
+      }
+      #lich b {
+        display: block;
+        font-weight: 500;
+        color: var(--dam);
+      }
+      .mau {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        margin: 8px 0;
+      }
+      .mau i {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        border: 5px solid #fff;
+        box-shadow: 0 8px 20px #b9315f44;
+      }
+      #loa {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        z-index: 6;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        background: var(--dam);
+        color: #fff;
+        font-size: 22px;
+        cursor: pointer;
+      }
+      .sash {
+        width: 92px;
+        height: 340px;
+        margin: 18px auto;
+        padding: 20px 0 46px;
+        background: linear-gradient(90deg, #b9315f, #f27aa2 50%, #b9315f);
+        border-inline: 5px double #fff;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .sash > span {
+        writing-mode: vertical-rl;
+        color: #fff;
+        font:
+          700 28px "Dancing Script",
+          cursive;
+        white-space: nowrap;
+      }
+      .vuon {
+        position: relative;
+        width: min(360px, 88vw);
+        margin: 40px auto;
+      }
+      .vuon .vom {
+        position: relative;
+        z-index: 1;
+        width: 76%;
+        margin: 0 auto;
+        border: 0;
+        outline: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .vuon .vom img {
+        object-fit: contain;
+        object-position: bottom;
+        background: none;
+      }
+      .bong {
+        position: absolute;
+        translate: -50% -50%;
+        pointer-events: none;
+        animation: lac 4s ease-in-out infinite alternate;
+      }
+      @keyframes lac {
+        to {
+          rotate: 25deg;
+          scale: 1.08;
+        }
+      }
+      main > section:first-child {
+        padding: 12px 0;
+      }
+      .bia {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: calc(100vh - 96px);
+        height: calc(100svh - 96px);
+        min-height: 540px;
+        max-width: 430px;
+        margin: auto;
+        padding: 18px 14px 14px;
+        border-radius: 200px 200px 24px 24px;
+        background: linear-gradient(#fff, #fff4f7 55%, #ffd9e5);
+        border: 1px solid #f8a0bd;
+        box-shadow: 0 18px 50px #b9315f26;
+        overflow: hidden;
+      }
+      .bia .moi {
+        font-size: 13px;
+        margin-top: 34px;
+      }
+      .bia h1 {
+        font-size: clamp(34px, 10vw, 46px);
+      }
+      .bia .lop {
+        font-size: 12px;
+      }
+      .bia .vuon {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        margin: 8px 0 30px;
+      }
+      .bia .vuon:before {
+        content: "";
+        position: absolute;
+        inset: 4% 13% 0;
+        border-radius: 999px 999px 0 0;
+        background: linear-gradient(#f8a0bd, #ffd1e0);
+      }
+      .bia .vuon .vom {
+        position: absolute;
+        inset: 0 8%;
+        width: auto;
+        height: 100%;
+        aspect-ratio: auto;
+        margin: 0;
+      }
+      .bia .vom img {
+        object-fit: contain;
+        object-position: bottom;
+      }
+      .bia .gio {
+        font-weight: 500;
+        color: var(--dam);
+        z-index: 3;
+      }
+      .bia .loi {
+        font-size: 21px;
+      }
+      .bia .sash {
+        position: absolute;
+        left: 30px;
+        top: 52%;
+        translate: 0 -50%;
+        width: 38px;
+        height: 200px;
+        margin: 0;
+        padding: 8px 0 22px;
+        border-inline: 3px double #fff;
+        z-index: 4;
+      }
+      .bia .sash > span {
+        font-size: 19px;
+      }
+      /* bìa không khung: ảnh tự do, tan dần vào nền */
+      .bia {
+        background: none;
+        border: 0;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+        max-width: 640px;
+        padding: 6px 0;
+      }
+      .bia .moi {
+        margin-top: 6px;
+      }
+      .bia .vuon {
+        margin: 0 0 14px;
+      }
+      .bia .vuon:before {
+        inset: -4% -8%;
+        border-radius: 50%;
+        background: radial-gradient(
+          closest-side,
+          #f8a0bd99,
+          #ffd1e055 60%,
+          #ffd1e000
+        );
+      }
+      .bia .vuon .vom {
+        inset: 0;
+        overflow: visible;
+      }
+      .bia .vom img {
+        -webkit-mask-image: linear-gradient(#000 78%, #0000);
+        mask-image: linear-gradient(#000 78%, #0000);
+      }
+      .bia .sash {
+        left: 4px;
+        top: 45%;
+      }
+
+      body.mothiep .goc {
+        display: none;
+      }
+      .the {
+        font-family: "Baloo 2", sans-serif;
+        border: 0;
+        outline: 0;
+        border-radius: 18px;
+        padding: 18px 16px 16px;
+        margin: 0 -8px;
+        background:
+          radial-gradient(#ffffff55 1px, transparent 1.5px) 0 0/9px 9px,
+          linear-gradient(160deg, #6fa8e6, #8fc4f2 55%, #f48fb1);
+        box-shadow: 0 20px 45px #35507a55;
+      }
+      .tua {
+        position: relative;
+        z-index: 2;
+        line-height: 1;
+      }
+      .tua h2,
+      .tua b {
+        font:
+          800 2.5rem/1.3 "Baloo 2",
+          sans-serif;
+        color: #fff;
+        -webkit-text-stroke: 8px #c2427a;
+        paint-order: stroke fill;
+        filter: drop-shadow(0 4px 0 #35507a55);
+        rotate: -3deg;
+      }
+      .no {
+        margin: -14px -6px -18px;
+        padding: 22px 0;
+        background: #fff3f8;
+        clip-path: polygon(
+          0 30%,
+          11% 24%,
+          9% 4%,
+          24% 17%,
+          35% 0,
+          46% 15%,
+          60% 2%,
+          68% 17%,
+          84% 3%,
+          87% 24%,
+          100% 18%,
+          94% 44%,
+          100% 66%,
+          89% 70%,
+          93% 96%,
+          75% 82%,
+          65% 100%,
+          52% 85%,
+          38% 98%,
+          30% 83%,
+          12% 95%,
+          13% 74%,
+          0 70%,
+          7% 50%
+        );
+      }
+      .tua .no b {
+        display: block;
+        font-size: 3.7rem;
+        color: #f06a9b;
+        -webkit-text-stroke: 10px #fff;
+        filter: drop-shadow(0 4px 0 #35507a66);
+      }
+      .to2 {
+        position: relative;
+        margin-top: 4px;
+        padding: 26px 12px 16px;
+        border-radius: 8px;
+        background:
+          radial-gradient(#f48fb122 1px, transparent 2px) 0 0/7px 7px,
+          #fffafc;
+      }
+      .to2:before {
+        content: "";
+        position: absolute;
+        inset: 40px 14px 45%;
+        border-radius: 8px;
+        background: linear-gradient(#e3f3ff, #ffe3ee);
+      }
+      .to2 .anh {
+        position: relative;
+        display: block;
+        margin: 0 auto;
+        width: 82%;
+        height: 320px;
+        border-radius: 160px 160px 14px 14px;
+        border: 7px solid #fff;
+        object-fit: cover;
+        box-shadow: 0 8px 20px #35507a33;
+      }
+      .to2 .anh.tach {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: none;
+        object-fit: contain;
+        object-position: bottom;
+        filter: drop-shadow(4px 0 #fff) drop-shadow(-4px 0 #fff)
+          drop-shadow(0 -4px #fff) drop-shadow(0 8px 10px #35507a55);
+      }
+      .the #ten {
+        position: relative;
+        margin-top: -38px;
+        font:
+          800 2.7rem/1.35 "Baloo 2",
+          sans-serif;
+        background: none;
+        color: #3f7fcf;
+        -webkit-text-stroke: 9px #fff;
+        paint-order: stroke fill;
+        animation: none;
+        filter: drop-shadow(0 3px 3px #35507a44);
+      }
+      .loimoi2 {
+        font-weight: 800;
+        font-size: 18px;
+        line-height: 1.4;
+      }
+      .loimoi2 em {
+        font-style: normal;
+        color: #e0528a;
+      }
+      .tim,
+      .sao,
+      .tem,
+      .dm {
+        position: absolute;
+        pointer-events: none;
+      }
+      .tim {
+        left: -4px;
+        top: 130px;
+        z-index: 2;
+        font-size: 90px;
+        color: #ff8fb8;
+        -webkit-text-stroke: 4px #35507a;
+        paint-order: stroke fill;
+        rotate: -18deg;
+        animation: dap2 1.6s infinite;
+      }
+      @keyframes dap2 {
+        50% {
+          scale: 1.12;
+        }
+      }
+      .sao {
+        left: 24px;
+        top: 36px;
+        font-size: 30px;
+        color: #f06a9b;
+        line-height: 1;
+      }
+      .tem {
+        right: 8px;
+        bottom: 36px;
+        font-size: 30px;
+        padding: 4px 10px;
+        background: #ffd9e6;
+        border: 3px dashed #fff;
+        outline: 3px solid #ffd9e6;
+        rotate: 8deg;
+      }
+      .dm {
+        width: 90px;
+        height: 30px;
+        border-radius: 30px;
+        background: #fff;
+        border: 3px solid #35507a;
+        z-index: 3;
+        animation: noi 3s infinite alternate;
+      }
+      .dm:before {
+        content: "";
+        position: absolute;
+        width: 44px;
+        height: 30px;
+        left: 18px;
+        top: -20px;
+        border-radius: 44px 44px 0 0;
+        background: #fff;
+        border: 3px solid #35507a;
+        border-bottom: 0;
+      }
+      .d1 {
+        left: -18px;
+        top: 6px;
+      }
+      .d2 {
+        right: -16px;
+        top: 230px;
+        animation-delay: -1.5s;
+      }
+      .o {
+        display: flex;
+        gap: 10px;
+        margin: 12px 0 8px;
+      }
+      .o > div {
+        flex: 1;
+        background: #fff;
+        border-radius: 8px;
+        padding: 10px 6px;
+        color: #3f7fcf;
+        font-size: 15px;
+      }
+      .o span {
+        display: block;
+        color: var(--muc);
+        font-size: 13px;
+      }
+      .the #loimoi {
+        margin: 0 !important;
+        color: #fff;
+        font-weight: 600;
+        text-shadow: 0 1px 3px #35507a;
+      }
+      @media (max-width: 380px) {
+        .tua .no b {
+          font-size: 3rem;
+        }
+        .the #ten {
+          font-size: 2.2rem;
+        }
+        .tim {
+          font-size: 64px;
+        }
+      }
+
+      body {
+        background: linear-gradient(#bfe2fa, #fff 45%, #ffdbe8) fixed;
+      }
+      .may {
+        position: fixed;
+        z-index: -1;
+        width: 150px;
+        height: 44px;
+        border-radius: 50px;
+        background: #fff;
+        animation: troi 45s linear infinite;
+      }
+      .may:before {
+        content: "";
+        position: absolute;
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        background: #fff;
+        left: 36px;
+        top: -32px;
+      }
+      @keyframes troi {
+        from {
+          left: -200px;
+        }
+        to {
+          left: 110vw;
+        }
+      }
+      .the #dem {
+        margin: 0;
+      }
+      .the h1.ten2 span {
+        display: inline-block;
+      }
+      .the .vuon {
+        width: 100%;
+        height: 330px;
+        margin: 0 auto;
+      }
+      .the .vuon .vom {
+        position: relative;
+        width: 82%;
+        height: 100%;
+        margin: 0 auto;
+        aspect-ratio: auto;
+      }
+      .the .vom img {
+        object-fit: contain;
+        object-position: bottom;
+        background: none;
+        filter: drop-shadow(4px 0 #fff) drop-shadow(-4px 0 #fff)
+          drop-shadow(0 -4px #fff);
+      }
+      .the h2 {
+        margin: 0;
+      }
+      main > section:not(:first-child) {
+        position: relative;
+      }
+      main > section:not(:first-child) > h2:after {
+        content: " ✿";
+        color: #5b8fd0;
+      }
+      section.to {
+        border-color: #8fc4f2;
+        box-shadow: 0 16px 48px #5b8fd033;
+      }
+      .ve,
+      .phieu,
+      #anh figure {
+        border: 2px solid #a9d8f5;
+      }
+      .nut {
+        background: linear-gradient(90deg, #d9558a, #5b8fd0);
+      }
+      #cong {
+        animation: bong 4s ease-in-out infinite alternate;
+      }
+
+      main .the {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 22px 16px 18px;
+      }
+      .the .to2 {
+        padding: 14px 12px 18px;
+        outline: 0;
+        border: 0;
+      }
+      .the .to2:before {
+        inset: 14px 14px auto;
+        height: 300px;
+      }
+      .the .vuon {
+        height: 300px;
+        margin: 0 auto;
+      }
+      .the .vuon .vom {
+        inset: auto;
+        position: relative;
+        width: 74%;
+        height: 300px;
+        margin: 0 auto;
+        padding: 0;
+        border: 0;
+        outline: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: hidden;
+      }
+      .the .vuon .vom img {
+        width: 100%;
+        height: 100%;
+      }
+      .the #ten {
+        position: relative;
+        z-index: 5;
+        margin: 8px 0 6px;
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+        line-height: 1.3;
+        -webkit-text-stroke-width: 7px;
+      }
+      .the .tim {
+        left: -6px;
+        top: 110px;
+        font-size: 58px;
+      }
+      .the .sao {
+        left: 20px;
+        top: 26px;
+        font-size: 24px;
+      }
+      .the .dm {
+        border: 0;
+        filter: drop-shadow(2px 0 #35507a) drop-shadow(-2px 0 #35507a)
+          drop-shadow(0 2px #35507a) drop-shadow(0 -2px #35507a);
+      }
+      .the .dm:before {
+        border: 0;
+        top: -16px;
+      }
+      .the .d1 {
+        left: -10px;
+        top: 14px;
+        width: 70px;
+      }
+      .the .d2 {
+        right: -8px;
+        top: 190px;
+        width: 70px;
+      }
+      .the .o > div {
+        min-width: 0;
+      }
+      .the #ten {
+        text-wrap: balance;
+      }
+
+      main > section:first-child {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: 0;
+      }
+      .hero {
+        position: relative;
+        height: 100vh;
+        height: 100svh;
+        min-height: 560px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+        padding-top: 3svh;
+        background:
+          radial-gradient(ellipse 60% 45% at 50% 62%, #fff 30%, #fff0 70%),
+          linear-gradient(#a9d4f6, #e8f4ff 45%, #ffd3e3);
+        font-family: "Baloo 2", sans-serif;
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        left: -3%;
+        right: -3%;
+        bottom: -85px;
+        height: 170px;
+        background: radial-gradient(circle at 50% 100%, #fff 63%, #fff0 65%) 0
+          0/150px 170px;
+        z-index: 3;
+      }
+      .hero p {
+        margin: 0;
+      }
+      .hero .tm {
+        font:
+          700 clamp(26px, 4.5svh, 44px)/1.4 "Dancing Script",
+          cursive;
+        color: #3f6fae;
+      }
+      .hero .ky {
+        font:
+          800 clamp(72px, min(21vw, 22svh), 230px)/1.15 "Baloo 2",
+          sans-serif;
+        white-space: nowrap;
+        color: #ee6799;
+        text-shadow:
+          0 5px 0 #fff,
+          0 14px 30px #c2427a40;
+      }
+      .hero .vuon {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        height: auto;
+        margin: -4svh 0 0;
+        z-index: 2;
+      }
+      .hero .vuon .vom {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: min(92vw, 640px);
+        height: 100%;
+        aspect-ratio: auto;
+        border: 0;
+        outline: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+      .hero .vom img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: bottom;
+        background: none;
+        filter: drop-shadow(0 12px 22px #35507a55);
+      }
+      .hero h1 {
+        position: relative;
+        z-index: 4;
+        margin: -18px 12px 0;
+        padding: 4px 30px;
+        border-radius: 99px;
+        background: #ffffffe0;
+        box-shadow: 0 10px 30px #35507a30;
+        font:
+          800 clamp(24px, min(7vw, 6svh), 52px)/1.5 "Baloo 2",
+          sans-serif;
+        color: #3f6fae;
+        text-wrap: balance;
+      }
+      .hero .cuon {
+        position: relative;
+        z-index: 4;
+        margin: 6px 0 2svh;
+        color: #b9315f;
+        font-weight: 600;
+        animation: bong 2s ease-in-out infinite alternate;
+      }
+
+      #qua-hoa {
+        display: none;
+        margin-top: 32px;
+      }
+      #qua-hoa.hien {
+        display: block;
+        animation: hien 1s both;
+      }
+      #qua-hoa h2 {
+        margin: 0;
+      }
+      #qua-hoa svg {
+        width: 170px;
+        animation: bong 3s ease-in-out infinite alternate;
+      }
+      .bong-tang {
+        transform-origin: 80px 70px;
+        transform-box: view-box;
+      }
+      #qua-hoa.hien .bong-tang {
+        animation: no-hoa 1.4s 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+      }
+      @keyframes no-hoa {
+        from {
+          scale: 0;
+          rotate: -120deg;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="hoa"></canvas>
+    <div class="may" style="top: 10%"></div>
+    <div class="may" style="top: 45%; animation-delay: -20s"></div>
+    <div class="may" style="top: 78%; animation-delay: -33s"></div>
+    <button id="loa" aria-label="Bật hoặc tắt nhạc" hidden>♪</button>
+
+    <div id="mo">
+      <p class="script" style="font-size: 34px">Bạn có một lá thư nè</p>
+      <button id="thu" aria-label="Mở thiệp">
+        <i class="tui"></i><i class="nap"></i><b>♥</b>
+      </button>
+      <p>Chạm vào phong bì để mở</p>
+    </div>
+
+    <main>
+      <section>
+        <div class="hero">
+          <p class="tm">Thư mời</p>
+          <p class="ky">Kỷ yếu</p>
+          <div class="vuon">
+            <div class="vom">
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27500%27%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27180%27%20r%3D%2790%27%20fill%3D%27%23c95d85%27/%3E%3Cpath%20d%3D%27M40%20500q10-220%20160-220t160%20220z%27%20fill%3D%27%23c95d85%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27430%27%20text-anchor%3D%27middle%27%20font-size%3D%2730%27%20fill%3D%27%23fff%27%3E%E1%BA%A2nh%20PNG%3C/text%3E%3C/svg%3E"
+                alt="Ảnh chính"
+              />
+            </div>
+          </div>
+          <h1 data-k="ten"></h1>
+          <p class="cuon">Cuộn xuống để mở tiếp ⌄</p>
+        </div>
+      </section>
+      <section class="to">
+        <h2>Hẹn nhau nhé</h2>
+        <p data-k="thoiGian" style="font-weight: 500; font-size: 20px"></p>
+        <div id="dem"></div>
+        <p
+          style="margin-top: 28px; font-weight: 500; font-size: 20px"
+          data-k="diaDiem"
+        ></p>
+        <p data-k="diaChi"></p>
+        <a class="nut" id="map" target="_blank" rel="noopener">Xem đường đi</a>
+      </section>
+      <section>
+        <h2>Một ngày của chúng mình</h2>
+        <ol id="lich"></ol>
+        <h2 style="margin-top: 48px">Mặc gì nhỉ?</h2>
+        <div class="mau">
+          <i style="background: #f27aa2"></i><i style="background: #ffd1e0"></i
+          ><i style="background: #fff"></i>
+        </div>
+        <p>Hồng và trắng cho đẹp đôi với tấm thiệp nhé</p>
+      </section>
+      <section>
+        <div class="ruy" aria-hidden="true">
+          <span
+            >Hẹn gặp ở lễ kỷ yếu ♥ Thanh xuân rực rỡ ✿ Hẹn gặp ở lễ kỷ yếu ♥
+            Thanh xuân rực rỡ ✿ Hẹn gặp ở lễ kỷ yếu ♥ Thanh xuân rực rỡ ✿ Hẹn
+            gặp ở lễ kỷ yếu ♥ Thanh xuân rực rỡ ✿ Hẹn gặp ở lễ kỷ yếu ♥ Thanh
+            xuân rực rỡ ✿ Hẹn gặp ở lễ kỷ yếu ♥ Thanh xuân rực rỡ ✿ Hẹn gặp ở lễ
+            kỷ yếu ♥ Thanh xuân rực rỡ ✿ Hẹn gặp ở lễ kỷ yếu ♥ Thanh xuân rực rỡ
+            ✿
+          </span>
+        </div>
+        <h2>Thanh xuân của tớ</h2>
+        <div id="anh"></div>
+      </section>
+      <button class="nut" id="tiep">Chạm để xem tiếp</button>
+    </main>
+    <dialog id="to"><img alt="Ảnh phóng to" /></dialog>
+
+    <script>
+      // ===== CHỈ CẦN SỬA PHẦN NÀY =====
+      const TT = {
+        ten: "Phan Nguyễn Hà An",
+        truong: "THPT Chuyên Đại Học Vinh",
+        nienKhoa: "Niên khoá 2024 – 2027",
+        lop: "Lớp 12A11, Trường THPT Chuyên Đại Học Vinh, khóa 2024–2027",
+        loiNhan: "Có cậu ở đó, ngày ấy mới trọn vẹn.",
+        thoiGian: "8:00 sáng, Chủ nhật, 02/01/2027",
+        ngayDem: "2027-01-02T08:00:00+07:00",
+        diaDiem: "Sân trường THPT Chuyên Đại Học Vinh",
+        diaChi: "Nghệ An",
+        lichTrinh: [
+          ["08:00", "Đón khách, chụp ảnh tự do"],
+          ["09:30", "Chụp ảnh cùng lớp"],
+          ["11:00", "Liên hoan, ký lưu bút"],
+        ],
+        anh: [
+          // [tên file trong thư mục anh, chú thích]
+          ["1.jpg", "Ngày đầu tiên"],
+          ["2.jpg", "Lớp mình"],
+          ["3.jpg", "Áo dài trắng"],
+          ["4.jpg", "Cười thật tươi"],
+          ["5.jpg", "Bạn thân"],
+          ["6.jpg", "Mãi nhớ"],
+        ],
+      };
+      // =================================
+      const $ = (s) => document.querySelector(s);
+      document
+        .querySelectorAll("[data-k]")
+        .forEach((e) => (e.textContent = TT[e.dataset.k]));
+      $("#map").href =
+        "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(TT.diaDiem + ", " + TT.diaChi);
+
+      TT.anh.forEach(([f, c]) => {
+        const h = document.createElement("figure");
+        h.tabIndex = 0;
+        h.innerHTML =
+          "<div><img loading='lazy'></div><figcaption></figcaption>";
+        const i = h.querySelector("img");
+        i.src =
+          "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27500%27%3E%3Crect%20width%3D%27400%27%20height%3D%27500%27%20fill%3D%27%23f8a0bd%27/%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2775%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M70%20430q130-230%20260%200z%27%20fill%3D%27%23fff%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27475%27%20text-anchor%3D%27middle%27%20font-size%3D%2730%27%20fill%3D%27%238a1f45%27%3E%E1%BA%A2nh%20k%E1%BB%B7%20ni%E1%BB%87m%3C/text%3E%3C/svg%3E".replace(
+            /"/g,
+            "",
+          );
+        i.alt = c;
+        h.querySelector("figcaption").textContent = c;
+        h.onclick = () => {
+          $("#to img").src = i.src;
+          $("#to").showModal();
+        };
+        h.onkeydown = (e) => {
+          if (e.key === "Enter") h.onclick();
+        };
+        h.style.setProperty("--i", $("#anh").children.length);
+        $("#anh").append(h);
+      });
+      $("#to").onclick = () => $("#to").close();
+
+      function dem() {
+        const s = Math.max(0, (new Date(TT.ngayDem) - Date.now()) / 1000);
+        $("#dem").innerHTML = [
+          [s / 86400, "ngày"],
+          [(s / 3600) % 24, "giờ"],
+          [(s / 60) % 60, "phút"],
+          [s % 60, "giây"],
+        ]
+          .map(([v, n]) => `<div><strong>${Math.floor(v)}</strong>${n}</div>`)
+          .join("");
+      }
+      dem();
+      setInterval(dem, 1000);
+
+      // Pháo hoa tim và cánh hoa
+      const cv = $("#hoa"),
+        g = cv.getContext("2d"),
+        hat = [];
+      const itChuyenDong = matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const co = () => {
+        cv.width = innerWidth;
+        cv.height = innerHeight;
+      };
+      co();
+      addEventListener("resize", co);
+      function them(x, y, no) {
+        const a = Math.random() * 6.28,
+          v = no ? 4 + Math.random() * 12 : 0;
+        hat.push({
+          x,
+          y,
+          vx: Math.cos(a) * v,
+          vy: no ? Math.sin(a) * v - 4 : 1 + Math.random(),
+          r: Math.random() * 6.28,
+          s: 10 + Math.random() * 16,
+          c: ["#f8a0bd", "#9fd0f5", "#ffcfdd", "#fff"][(Math.random() * 4) | 0],
+          tim: no && Math.random() < 0.6,
+        });
+      }
+      function ve() {
+        g.clearRect(0, 0, cv.width, cv.height);
+        for (let i = hat.length - 1; i >= 0; i--) {
+          const p = hat[i];
+          if (p.gio) {
+            p.x += p.gio;
+            p.y += Math.sin(p.r * 3) * 2;
+            p.r += 0.07;
+            g.save();
+            g.translate(p.x, p.y);
+            g.rotate(p.r);
+            g.fillStyle = p.c;
+            g.beginPath();
+            g.ellipse(0, 0, p.s / 2, p.s / 3.5, 0, 0, 6.28);
+            g.fill();
+            g.restore();
+            if (p.x > cv.width + 30) hat.splice(i, 1);
+            continue;
+          }
+          p.vx *= 0.96;
+          p.vy = p.vy * 0.96 + 0.08;
+          p.x += p.vx + Math.sin(p.r) * 0.6;
+          p.y += p.vy;
+          p.r += 0.03;
+          g.save();
+          g.translate(p.x, p.y);
+          g.rotate(Math.sin(p.r));
+          g.fillStyle = p.c;
+          if (p.tim) {
+            g.font = p.s * 1.6 + "px serif";
+            g.fillText("♥", 0, 0);
+          } else {
+            g.beginPath();
+            g.ellipse(0, 0, p.s / 2, p.s / 3.5, p.r, 0, 6.28);
+            g.fill();
+          }
+          g.restore();
+          if (p.y > cv.height + 30) hat.splice(i, 1);
+        }
+        requestAnimationFrame(ve);
+      }
+      ve();
+
+      // Cơn gió cánh hoa vụt ngang
+      function gio(n = 70) {
+        if (itChuyenDong) return;
+        for (let i = 0; i < n; i++)
+          hat.push({
+            x: -Math.random() * innerWidth,
+            y: Math.random() * innerHeight,
+            gio: 9 + Math.random() * 11,
+            r: Math.random() * 6,
+            s: 12 + Math.random() * 22,
+            c: ["#f27aa2", "#ffb8ce", "#ff8fb3", "#fff"][
+              (Math.random() * 4) | 0
+            ],
+          });
+      }
+      // Mỗi lần bấm hé mở thêm một phần
+      $("h1").innerHTML = "";
+      TT.ten.split(" ").forEach((tu, i) => {
+        const e = document.createElement("span");
+        e.textContent = tu;
+        e.style.setProperty("--i", i);
+        $("h1").append(e, " ");
+      });
+      const phan = [...document.querySelectorAll("main>section")];
+      let so = 0;
+      function moPhan() {
+        const s = phan[so++];
+        if (!s) return;
+        s.classList.add("hien");
+        if (so === phan.length) $("#tiep").remove();
+        if (so > 1) {
+          gio();
+          s.scrollIntoView({ behavior: itChuyenDong ? "auto" : "smooth" });
+        }
+      }
+      $("#tiep").onclick = moPhan;
+      // Chạm vào đâu cũng tung tim
+      addEventListener("pointerdown", (e) => {
+        if (itChuyenDong || !document.body.classList.contains("xong")) return;
+        for (let i = 0; i < 14; i++) them(e.clientX, e.clientY, true);
+      });
+
+      let nhac;
+      $("#thu").onclick = async () => {
+        const thu = $("#thu"),
+          dich = $(".vom img");
+        thu.disabled = true;
+        thu.classList.add("mo");
+        const cho = (ms) => new Promise((r) => setTimeout(r, ms));
+        const vao = () => {
+          document.body.classList.add("xong");
+          scrollTo(0, 0);
+          moPhan();
+          if (!itChuyenDong)
+            setInterval(() => {
+              if (hat.length < 40) them(Math.random() * innerWidth, -20);
+            }, 450);
+        };
+        if (itChuyenDong) return vao();
+        const anh = new Image();
+        anh.src = dich.src;
+        anh.alt = "";
+        anh.className = "rut";
+        thu.append(anh);
+        await cho(700);
+        // 1. Ảnh từ từ trượt lên khỏi phong bì
+        await anh.animate([{ translate: "0 0" }, { translate: "0 -85%" }], {
+          duration: 1800,
+          easing: "cubic-bezier(.4,0,.2,1)",
+          fill: "forwards",
+        }).finished;
+        await cho(350);
+        // 2. Ảnh bay đến đúng khung ảnh chính và lớn dần
+        const tu = anh.getBoundingClientRect();
+        vao();
+        const den = dich.parentElement.getBoundingClientRect();
+        const bay = new Image();
+        bay.src = anh.src;
+        bay.alt = "";
+        bay.className = "bay";
+        document.body.append(bay);
+        dich.parentElement.style.visibility = "hidden";
+        const khung = (r, bo) => ({
+          left: r.left + "px",
+          top: r.top + "px",
+          width: r.width + "px",
+          height: r.height + "px",
+          borderRadius: bo,
+        });
+        await bay.animate([khung(tu, "6px"), khung(den, "0px")], {
+          duration: 1300,
+          easing: "cubic-bezier(.4,0,.2,1)",
+          fill: "forwards",
+        }).finished;
+        dich.parentElement.style.visibility = "";
+        bay.remove();
+      };
+
+      TT.lichTrinh.forEach(([gio_, viec]) => {
+        const li = document.createElement("li"),
+          b = document.createElement("b");
+        b.textContent = gio_;
+        li.append(b, viec);
+        $("#lich").append(li);
+      });
+      document.addEventListener(
+        "playing",
+        () => ($("#loa").hidden = false),
+        true,
+      );
+      $("#loa").onclick = () => (nhac.paused ? nhac.play() : nhac.pause());
+      // Vòng hoa quây quanh người: phía sau là vòng lớn, phía trước là bụi hoa dưới chân
+      function hoaTuoi(x, y, co, z, mau) {
+        const canh = [0, 72, 144, 216, 288]
+          .map(
+            (a) =>
+              `<ellipse cx='50' cy='26' rx='20' ry='25' fill='${mau}' stroke='#e5729a' stroke-width='1.5' transform='rotate(${a} 50 50)'/>`,
+          )
+          .join("");
+        const e = new Image();
+        e.className = "bong";
+        e.alt = "";
+        e.src =
+          "data:image/svg+xml," +
+          encodeURIComponent(
+            `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>${canh}<circle cx='50' cy='50' r='13' fill='#ffd36e'/></svg>`,
+          );
+        e.style.cssText = `left:${x}%;top:${y}%;width:${co}px;height:${co}px;z-index:${z};background:none;animation-delay:${-Math.random() * 4}s`;
+        $(".vuon").append(e);
+      }
+      const MAU = ["#ffffff", "#ffc1d6", "#f89bba", "#ffe3ec"];
+      [
+        [6, 88, 54],
+        [16, 96, 34],
+        [94, 86, 58],
+        [84, 97, 32],
+        [95, 16, 30],
+        [8, 62, 28],
+      ].forEach(([x, y, co], i) => hoaTuoi(x, y, co, 2, MAU[i % 4]));
+    </script>
+    <script>
+      // Sash bay, các kiểu mở từng phần, tâm thư, con dấu và nhạc
+      (() => {
+        // ===== SỬA TÂM THƯ Ở ĐÂY =====
+        const THU =
+          "Gửi cậu,\nBa năm trôi nhanh hơn mình tưởng. Cảm ơn vì những giờ ra chơi, những lần cười đến đau bụng.\nHôm ấy, mong có cậu đứng cạnh mình trong khung hình.\nThương mến.";
+        const tao = (the, lop, html = "") => {
+          const e = document.createElement(the);
+          e.className = lop;
+          e.innerHTML = html;
+          return e;
+        };
+        const yen = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        document.head.append(
+          tao(
+            "style",
+            "",
+            `
+  .bia .lop{padding:0 34px}.bia h1{padding-left:18px}.bia .sash{left:-22px;top:-18px;translate:none;width:74px;height:100%;padding:0;border:0;background:none;clip-path:none;pointer-events:none}
+  .sash svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(3px 6px 5px #b9315f44)}
+  #tiep{display:none}
+  #cong{padding:6px 0 70px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:150px}
+  #cong input{width:min(270px,80vw);height:48px;accent-color:#b9315f}
+  .qua{font-size:74px;background:none;border:0;cursor:pointer}
+  .qua.lac{animation:lacq .4s}@keyframes lacq{25%{rotate:-18deg}75%{rotate:18deg}}
+  canvas.cao{position:static;width:270px;height:110px;pointer-events:auto;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:0 10px 24px #b9315f44}
+  .giu{width:100px;height:100px;border-radius:50%;border:6px solid #fff;font-size:42px;color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px #b9315f55}
+  .bat{position:relative;width:min(320px,90vw);height:170px}
+  .bat button{position:absolute;font-size:34px;background:none;border:0;cursor:pointer;animation:bay2 2.6s ease-in-out infinite alternate}
+  @keyframes bay2{to{translate:14px -22px;rotate:40deg}}
+  .giay{max-width:440px;margin:auto;padding:30px 24px;text-align:left;white-space:pre-line;min-height:260px;font:600 23px/36px 'Dancing Script',cursive;background:repeating-linear-gradient(#fff 0 35px,#ffd1e0 35px 36px);box-shadow:0 16px 40px #b9315f33;border-radius:8px;rotate:-1deg}
+  .phieu{position:relative;max-width:340px;margin:auto;padding:26px 18px 150px;background:#fff;border-radius:20px;box-shadow:0 14px 36px #b9315f33}
+  .phieu input{width:100%;padding:12px;border:0;border-bottom:2px dashed #f27aa2;font:500 18px 'Be Vietnam Pro',sans-serif;text-align:center;color:#8a1f45}
+  .dau{position:absolute;left:50%;bottom:14px;width:130px;height:130px;translate:-50% 0;rotate:-14deg;border-radius:50%;border:5px double #b9315f;color:#b9315f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:500;font-size:12px;overflow:hidden}
+  .dau b{font:700 22px 'Dancing Script',cursive;max-width:115px}
+  .dau.in{animation:dong .5s cubic-bezier(.6,0,1,1)}@keyframes dong{from{scale:3;opacity:0}}`,
+          ),
+        );
+
+        // --- Tâm thư và đóng dấu ---
+        const tamthu = tao(
+          "section",
+          "",
+          `<h2>Tâm thư</h2><div class="giay"></div>`,
+        );
+        const dau = tao(
+          "section",
+          "",
+          `<h2>Cậu sẽ đến chứ?</h2><div class="phieu"><input maxlength="24" placeholder="Ghi tên của bạn" aria-label="Tên của bạn"><button class="nut">Đóng dấu tham dự</button><div class="dau" hidden></div></div><div id="qua-hoa"><h2>Nhớ đến nhé!</h2><svg viewBox="0 0 160 240" role="img" aria-label="Một bông hoa tặng bạn"><path d="M80 90Q72 160 82 232" fill="none" stroke="#6fae7f" stroke-width="7" stroke-linecap="round"/><path d="M78 170Q35 165 30 130Q70 130 78 170M79 195Q122 190 132 155Q88 155 79 195" fill="#8fc79c"/><g class="bong-tang"><ellipse cx="80" cy="42" rx="20" ry="30" fill="#f48fb1" stroke="#fff" stroke-width="3" transform="rotate(0 80 70)"/><ellipse cx="80" cy="42" rx="20" ry="30" fill="#f48fb1" stroke="#fff" stroke-width="3" transform="rotate(60 80 70)"/><ellipse cx="80" cy="42" rx="20" ry="30" fill="#f48fb1" stroke="#fff" stroke-width="3" transform="rotate(120 80 70)"/><ellipse cx="80" cy="42" rx="20" ry="30" fill="#f48fb1" stroke="#fff" stroke-width="3" transform="rotate(180 80 70)"/><ellipse cx="80" cy="42" rx="20" ry="30" fill="#f48fb1" stroke="#fff" stroke-width="3" transform="rotate(240 80 70)"/><ellipse cx="80" cy="42" rx="20" ry="30" fill="#f48fb1" stroke="#fff" stroke-width="3" transform="rotate(300 80 70)"/><circle cx="80" cy="70" r="17" fill="#ffd36e"/></g></svg><p>Tặng bạn một bông hoa 🌷</p></div>`,
+        );
+        document.querySelector("#tiep").before(tamthu, dau);
+        phan.length = 0;
+        phan.push(...document.querySelectorAll("main>section"));
+        const o = dau.querySelector("input"),
+          nut = dau.querySelector("button"),
+          con = dau.querySelector(".dau");
+        let daDong = false;
+        nut.onclick = async () => {
+          const ten = o.value.trim();
+          if (!ten) return o.focus();
+          if (daDong) {
+            const loi = `Mình là ${ten}, mình sẽ đến dự kỷ yếu của ${TT.ten} nhé!`;
+            try {
+              if (navigator.share) await navigator.share({ text: loi });
+              else {
+                await navigator.clipboard.writeText(loi);
+                nut.textContent = "Đã chép lời nhắn";
+              }
+            } catch (e) {}
+            return;
+          }
+          daDong = true;
+          setTimeout(() => {
+            const q = document.querySelector("#qua-hoa");
+            q.classList.add("hien");
+            q.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 900);
+          o.readOnly = true;
+          con.hidden = false;
+          con.classList.add("in");
+          con.innerHTML = "SẼ THAM DỰ<b></b>♥ 2027";
+          con.querySelector("b").textContent = ten;
+          nut.textContent = "Gửi cho " + TT.ten;
+          gio(60);
+        };
+
+        // --- Mỗi phần một cách mở ---
+        const cong = tao("div", "");
+        cong.id = "cong";
+        document.querySelector("main").append(cong);
+        let xong;
+        const loiMoi = (t) => cong.append(tao("p", "", t));
+        const CACH = [
+          () => {
+            loiMoi("Trượt sang phải để xem điểm hẹn");
+            const r = tao("input", "");
+            r.type = "range";
+            r.value = 0;
+            r.setAttribute("aria-label", "Kéo để mở");
+            r.oninput = () => r.value > 95 && xong();
+            r.onchange = () => (r.value = 0);
+            cong.append(r);
+          },
+          () => {
+            loiMoi("Gõ vào hộp quà 3 lần để xem lịch trình");
+            const b = tao("button", "qua", "🎁");
+            let n = 0;
+            b.setAttribute("aria-label", "Gõ hộp quà");
+            b.onclick = () => {
+              b.classList.remove("lac");
+              void b.offsetWidth;
+              b.classList.add("lac");
+              b.style.scale = 1 + ++n * 0.15;
+              if (n === 3) xong();
+            };
+            cong.append(b);
+          },
+          () => {
+            loiMoi("Cào lớp phấn hồng để mở album");
+            const c = tao("canvas", "cao");
+            c.width = 270;
+            c.height = 110;
+            c.tabIndex = 0;
+            const g = c.getContext("2d");
+            g.fillStyle = "#fff";
+            g.fillRect(0, 0, 270, 110);
+            g.fillStyle = "#b9315f";
+            g.textAlign = "center";
+            g.font = "700 26px 'Dancing Script',cursive";
+            g.fillText("Thanh xuân đây rồi ♥", 135, 64);
+            g.globalCompositeOperation = "source-atop";
+            g.fillStyle = "#f27aa2";
+            g.fillRect(0, 0, 270, 110);
+            g.globalCompositeOperation = "destination-out";
+            // lớp nền chữ nằm dưới canvas, lộ ra khi cào
+            c.style.background =
+              '#fff url("data:image/svg+xml,' +
+              encodeURIComponent(
+                "<svg xmlns='http://www.w3.org/2000/svg' width='270' height='110'><text x='135' y='66' text-anchor='middle' font-size='24' fill='#b9315f'>Thanh xuân đây rồi ♥</text></svg>",
+              ) +
+              '")';
+            let n = 0;
+            c.onpointermove = (e) => {
+              if (e.pointerType === "mouse" && !e.buttons) return;
+              const r = c.getBoundingClientRect();
+              g.beginPath();
+              g.arc(
+                ((e.clientX - r.left) * 270) / r.width,
+                ((e.clientY - r.top) * 110) / r.height,
+                18,
+                0,
+                7,
+              );
+              g.fill();
+              if (++n === 45) xong();
+            };
+            c.onkeydown = (e) => e.key === "Enter" && xong();
+            cong.append(c);
+          },
+          () => {
+            loiMoi("Giữ trái tim thật lâu để mở tâm thư");
+            const b = tao("button", "giu", "♥");
+            let p = 0,
+              hen;
+            const to = () =>
+              (b.style.background = `conic-gradient(#b9315f ${p}%,#ffb8ce 0)`);
+            to();
+            const bat = () => {
+              clearInterval(hen);
+              hen = setInterval(() => {
+                p += 2;
+                to();
+                if (p >= 100) {
+                  clearInterval(hen);
+                  xong();
+                }
+              }, 35);
+            };
+            const tha = () => {
+              clearInterval(hen);
+              if (p < 100) {
+                p = 0;
+                to();
+              }
+            };
+            b.onpointerdown = bat;
+            b.onpointerup = b.onpointerleave = b.onpointercancel = tha;
+            b.onkeydown = (e) => {
+              if (e.key === "Enter" && !e.repeat) bat();
+            };
+            b.onkeyup = tha;
+            b.oncontextmenu = (e) => e.preventDefault();
+            cong.append(b);
+          },
+          () => {
+            loiMoi("Bắt đủ 5 bông hoa đang bay");
+            const v = tao("div", "bat");
+            let n = 5;
+            [
+              [5, 10],
+              [70, 5],
+              [38, 45],
+              [12, 68],
+              [76, 62],
+            ].forEach(([x, y], i) => {
+              const b = tao("button", "", "🌸");
+              b.style.cssText = `left:${x}%;top:${y}%;animation-delay:${-i * 0.6}s`;
+              b.setAttribute("aria-label", "Bắt hoa");
+              b.onclick = () => {
+                b.remove();
+                if (!--n) xong();
+              };
+              v.append(b);
+            });
+            cong.append(v);
+          },
+        ];
+        function dungCong() {
+          cong.innerHTML = "";
+          if (so < 1 || so > CACH.length) return;
+          let roi = false;
+          xong = () => {
+            if (roi) return;
+            roi = true;
+            moPhan();
+          };
+          CACH[so - 1]();
+        }
+        // Theo dõi phần nào vừa hiện ra
+        let daViet = false;
+        new MutationObserver((m) => {
+          if (!m.some((x) => x.target.tagName === "SECTION")) return;
+          dungCong();
+          if (tamthu.classList.contains("hien") && !daViet) {
+            daViet = true;
+            const giay = tamthu.querySelector(".giay");
+            let i = 0;
+            if (yen) giay.textContent = THU;
+            else {
+              const hen = setInterval(() => {
+                giay.textContent = THU.slice(0, ++i);
+                if (i >= THU.length) clearInterval(hen);
+              }, 45);
+            }
+          }
+        }).observe(document.querySelector("main"), {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["class"],
+        });
+
+        // --- Nhạc tự tạo: nhẹ nhàng ở màn thư, rộn ràng hơn một chút khi vào thiệp ---
+        let ac,
+          tong,
+          buoc = 0;
+        const HOP = [
+          [60, 64, 67, 72],
+          [57, 60, 64, 69],
+          [53, 57, 60, 65],
+          [55, 59, 62, 67],
+        ];
+        function not(m, luc, dai, to, kieu = "sine") {
+          const s = ac.createOscillator(),
+            g = ac.createGain();
+          s.type = kieu;
+          s.frequency.value = 440 * 2 ** ((m - 69) / 12);
+          g.gain.setValueAtTime(0, luc);
+          g.gain.linearRampToValueAtTime(to, luc + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, luc + dai);
+          s.connect(g).connect(tong);
+          s.start(luc);
+          s.stop(luc + dai);
+        }
+        let toi = 0;
+        function choi() {
+          const vui = document.body.classList.contains("xong");
+          while (toi < ac.currentTime + 0.3) {
+            const h = HOP[(buoc >> 3) % 4],
+              k = buoc % 8;
+            not(
+              h[[0, 1, 2, 3, 2, 1, 2, 3][k]] + 12,
+              toi,
+              1.4,
+              0.09,
+              "triangle",
+            );
+            if (k === 0) not(h[0] - 12, toi, 2.4, 0.1);
+            if (vui && k % 4 === 2) not(h[2] + 24, toi, 0.7, 0.035);
+            if (vui && k === 4) not(h[0] - 5, toi, 1.2, 0.08);
+            toi += vui ? 0.27 : 0.46;
+            buoc++;
+          }
+        }
+        const loa = document.getElementById("loa");
+        function batNhac() {
+          if (ac) return;
+          const A = window.AudioContext || window.webkitAudioContext;
+          if (!A) return;
+          ac = new A();
+          tong = ac.createGain();
+          tong.connect(ac.destination);
+          ac.resume();
+          toi = ac.currentTime + 0.05;
+          setInterval(choi, 100);
+          loa.hidden = false;
+        }
+        addEventListener("click", batNhac, true);
+        loa.onclick = () =>
+          ac.state === "running" ? ac.suspend() : ac.resume();
+      })();
+    </script>
+
+    <script>
+      {
+        const t = new Image();
+        t.onload = () =>
+          document.querySelectorAll(".vom img").forEach((i) => (i.src = t.src));
+        t.src = "anh-moi.png";
+      }
+      TT.anh.forEach(([f], k) => {
+        const t = new Image();
+        t.onload = () => (document.querySelectorAll("#anh img")[k].src = t.src);
+        t.src = "anh/" + f;
+      });
+    </script>
+  </body>
+</html>
