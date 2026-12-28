@@ -1219,6 +1219,7 @@ body.lo main>section:first-child,main>section:first-child{display:block!importan
 .hero .cuon:before,.hero .cuon:after{content:"";width:32px;height:2px;background:#f48fb1}
 @media(max-width:600px){.hero .v1{top:9svh;height:17svh}.hero .bh{scale:.55}}
 .hero .v1 { display: none; }
+.hero .cls{z-index:1}
 </style>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -1916,28 +1917,35 @@ body.lo main>section:first-child,main>section:first-child{display:block!importan
         // Ưu tiên nhac.mp3 nằm cạnh index.html, không có thì dùng giai điệu tự tạo
         const bai = new Audio("nhac.mp3");
         bai.loop = true;
-        let dungMp3 = false;
-        function batNhac() {
-          if (ac) return;
-          const A = window.AudioContext || window.webkitAudioContext;
-          if (!A) return;
-          ac = new A();
-          tong = ac.createGain();
-          tong.connect(ac.destination);
-          ac.resume();
-          loa.hidden = false;
+        let dungMp3 = false,
+          henNhac;
+        const phatMp3 = () =>
           bai.play().then(
             () => (dungMp3 = true),
-            () => {
+            (loi) => {
+              // Trình duyệt chặn: thử lại ở lần chạm sau. Thiếu file: dùng giai điệu tự tạo
+              if (loi.name === "NotAllowedError" || henNhac || !ac) return;
               toi = ac.currentTime + 0.05;
-              setInterval(choi, 100);
+              henNhac = setInterval(choi, 100);
             },
           );
+        function batNhac(e) {
+          if (e && e.target === loa) return;
+          const A = window.AudioContext || window.webkitAudioContext;
+          if (!ac && A) {
+            ac = new A();
+            tong = ac.createGain();
+            tong.connect(ac.destination);
+          }
+          if (ac && !dungMp3) ac.resume();
+          loa.hidden = false;
+          if (!dungMp3 && !henNhac) phatMp3();
         }
-        addEventListener("click", batNhac, true);
+        ["click", "pointerup", "touchend", "keydown"].forEach((k) => addEventListener(k, batNhac, true));
         loa.onclick = () => {
-          if (dungMp3) bai.paused ? bai.play() : bai.pause();
-          else ac.state === "running" ? ac.suspend() : ac.resume();
+          if (henNhac) ac.state === "running" ? ac.suspend() : ac.resume();
+          else if (!dungMp3 || bai.paused) phatMp3();
+          else bai.pause();
         };
       })();
     </script>
