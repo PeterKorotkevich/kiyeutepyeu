@@ -1293,14 +1293,12 @@ body.lo main>section:first-child,main>section:first-child{display:block!importan
         nienKhoa: "Niên khoá 2024 – 2027",
         lop: "Lớp 12A11, Trường THPT Chuyên Đại Học Vinh, khóa 2024–2027",
         loiNhan: "Có cậu ở đó, ngày ấy mới trọn vẹn.",
-        thoiGian: "8:00 sáng, Chủ nhật, 02/01/2027",
-        ngayDem: "2027-01-02T08:00:00+07:00",
-        diaDiem: "Sân trường THPT Chuyên Đại Học Vinh",
+        thoiGian: "10:00 sáng, Chủ nhật, 02/01/2027",
+        ngayDem: "2027-01-02T10:00:00+07:00",
+        diaDiem: "Trường THPT Chuyên Đại Học Vinh",
         diaChi: "Nghệ An",
         lichTrinh: [
-          ["08:00", "Đón khách, chụp ảnh tự do"],
-          ["09:30", "Chụp ảnh cùng lớp"],
-          ["11:00", "Liên hoan, ký lưu bút"],
+          ["10:00", "Đón khách, chụp ảnh tự do"],
         ],
         anh: [
           // [tên file trong thư mục anh, chú thích]
@@ -1914,6 +1912,10 @@ body.lo main>section:first-child,main>section:first-child{display:block!importan
           }
         }
         const loa = document.getElementById("loa");
+        // Ưu tiên nhac.mp3 nằm cạnh index.html, không có thì dùng giai điệu tự tạo
+        const bai = new Audio("nhac.mp3");
+        bai.loop = true;
+        let dungMp3 = false;
         function batNhac() {
           if (ac) return;
           const A = window.AudioContext || window.webkitAudioContext;
@@ -1922,13 +1924,20 @@ body.lo main>section:first-child,main>section:first-child{display:block!importan
           tong = ac.createGain();
           tong.connect(ac.destination);
           ac.resume();
-          toi = ac.currentTime + 0.05;
-          setInterval(choi, 100);
           loa.hidden = false;
+          bai.play().then(
+            () => (dungMp3 = true),
+            () => {
+              toi = ac.currentTime + 0.05;
+              setInterval(choi, 100);
+            },
+          );
         }
         addEventListener("click", batNhac, true);
-        loa.onclick = () =>
-          ac.state === "running" ? ac.suspend() : ac.resume();
+        loa.onclick = () => {
+          if (dungMp3) bai.paused ? bai.play() : bai.pause();
+          else ac.state === "running" ? ac.suspend() : ac.resume();
+        };
       })();
     </script>
 
