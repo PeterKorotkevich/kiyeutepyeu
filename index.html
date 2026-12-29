@@ -1960,6 +1960,7 @@ body.lo main>section:first-child,main>section:first-child{display:block!importan
       TT.anh.forEach(([f], k) => {
         const t = new Image();
         t.onload = () => (document.querySelectorAll("#anh img")[k].src = t.src);
+        t.onerror = () => { t.onerror = null; t.src = f; };
         t.src = "anh/" + f;
       });
     </script>
